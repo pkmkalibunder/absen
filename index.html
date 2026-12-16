@@ -1486,7 +1486,7 @@
     // ==========================================
     // 1. KONFIGURASI API & FETCH WRAPPER (ANTI HANG)
     // ==========================================
-    const GAS_URL = 'https://script.google.com/macros/s/AKfycbxOa8xwWbIDiTQN0oeAFDyObIQ3YW7fs_9oi-jaZv5fwD0J_PcY9j9qY_KqBuhf6c0FxQ/exec'; // Pastikan URL Anda benar
+    const GAS_URL = 'https://script.google.com/macros/s/AKfycbzRiFUhtTewABZg129a0nKfX6qt_WQ009WLUB-FOB7v1fO5WCpIjsgugh_Xh-kOZ3e80Q/exec'; // Pastikan URL Anda benar
 
     async function gasApi(action, params = {}) {
       // Buat controller untuk membatasi waktu loading (Timeout 15 detik)
@@ -2272,6 +2272,7 @@
            let statusColor = d.status === 'Hadir' ? 'text-green-600' : (d.status === 'Masuk' ? 'text-blue-600' : (d.status === 'Pending' ? 'text-yellow-600' : 'text-gray-600'));
            let apelText = d.apel === 'Ap' ? '<span class="text-green-600 font-bold">Apel</span>' : (d.apel === 'T' ? '<span class="text-red-600 font-bold">Tidak Apel</span>' : '-');
            let lokasiKet = d.lokasi ? d.lokasi : (d.ketLuar ? d.ketLuar : '-');
+           let safeLokasiKet = lokasiKet.replace(/"/g, "&quot;");
            let telat = (d.terlambat && d.terlambat > 0) ? `<span class="text-red-500 font-bold">${d.terlambat}</span>` : '-';
            let cepat = (d.cepat && d.cepat > 0) ? `<span class="text-yellow-600 font-bold">${d.cepat}</span>` : '-';
            let shiftDisplay = '-';
@@ -2293,7 +2294,7 @@
              <td class="p-2 border border-gray-200 text-center">${d.pulang || '-'}</td>
              <td class="p-2 border border-gray-200 text-center leading-tight">${shiftDisplay}</td>
              <td class="p-2 border border-gray-200 font-bold ${statusColor} text-center">${d.status}</td>
-             <td class="p-2 border border-gray-200">${lokasiKet}</td>
+             <td class="p-2 border border-gray-200 max-w-[220px] truncate" title="${safeLokasiKet}">${lokasiKet}</td>
              <td class="p-2 border border-gray-200 text-center">${apelText}</td>
              <td class="p-2 border border-gray-200 text-center">${telat}</td>
              <td class="p-2 border border-gray-200 text-center">${cepat}</td>
