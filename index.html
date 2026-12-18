@@ -3,13 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>KaliberAbsen144</title>
+  <title>KaliberAbsen14</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
   <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.0/dist/JsBarcode.all.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
-
   <style>
     body { background-color: #f3f4f6; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
     .hidden-view { display: none !important; }
@@ -62,54 +60,6 @@
 
   <!-- TOAST NOTIFICATION CONTAINER -->
   <div id="toastContainer" class="fixed bottom-4 right-4 z-[60] flex flex-col gap-3 pointer-events-none"></div>
-
-  <!-- 2. OVERLAY LIVE FACE DETECTION + ACTIVE LIVENESS -->
-  <div id="faceLiveOverlay" class="fixed inset-0 bg-black/90 z-[85] flex flex-col hidden-view">
-    <div class="p-4 flex justify-between items-center bg-gray-900 text-white shadow-md">
-      <div>
-        <h3 id="faceLiveTitle" class="font-bold text-sm flex items-center gap-2">
-          <i data-lucide="scan-face" class="w-4 h-4 text-emerald-400"></i> Verifikasi Wajah Live
-        </h3>
-        <p id="faceLiveStatus" class="text-[11px] text-gray-300 mt-0.5">Menyiapkan model deteksi wajah...</p>
-      </div>
-      <button type="button" onclick="closeFaceLiveModal()" class="text-red-400 hover:text-red-500 transition">
-        <i data-lucide="x" class="w-6 h-6"></i>
-      </button>
-    </div>
-
-    <div class="flex-1 relative bg-black flex justify-center items-center overflow-hidden">
-      <video id="faceLiveVideo" autoplay playsinline muted class="w-full h-full object-cover transform scale-x-[-1]"></video>
-      <canvas id="faceOverlayCanvas" class="absolute inset-0 w-full h-full object-cover transform scale-x-[-1] pointer-events-none"></canvas>
-
-      <!-- Lingkaran Panduan Wajah -->
-      <div id="faceGuideCircle" class="w-60 h-72 rounded-full border-4 border-dashed border-white/80 pointer-events-none absolute transition-colors duration-200 shadow-[0_0_0_9999px_rgba(0,0,0,0.45)]"></div>
-
-      <!-- Instruksi Tahap Liveness -->
-      <div class="absolute top-6 left-4 right-4 text-center pointer-events-none">
-        <span id="faceInstructionBanner" class="inline-block px-4 py-2 rounded-full text-sm font-bold bg-black/75 text-white border border-white/20 shadow-lg">
-          Posisikan wajah di dalam lingkaran
-        </span>
-      </div>
-
-      <!-- Badge Status Kecocokan -->
-      <div class="absolute bottom-4 left-4 right-4 text-center pointer-events-none">
-        <span id="faceMatchBadge" class="inline-block px-3 py-1.5 rounded-full text-xs font-bold bg-gray-800/90 text-white border border-gray-600">
-          Mencari wajah...
-        </span>
-      </div>
-    </div>
-
-    <div class="p-5 bg-gray-900 flex flex-wrap justify-center items-center gap-4">
-      <button type="button" onclick="switchFaceCamera()" class="p-3 bg-gray-700 text-white rounded-full hover:bg-gray-600 transition" title="Ganti Kamera">
-        <i data-lucide="refresh-ccw" class="w-5 h-5"></i>
-      </button>
-      <button type="button" id="btnToggleAutoCapture" onclick="toggleAutoCaptureFace()" class="px-3.5 py-2.5 bg-gray-800 border border-emerald-500/50 text-emerald-300 font-bold rounded-full text-xs flex items-center gap-1.5 hover:bg-gray-700 transition">
-        <i data-lucide="zap" class="w-4 h-4"></i> <span id="txtAutoCaptureStatus">Auto-Capture: ON</span>
-      </button>      
-    </div>
-    <canvas id="faceCaptureCanvas" class="hidden"></canvas>
-  </div>
-
 
   <!-- OVERLAY MODAL EDIT KARYAWAN -->
   <div id="modalEditKaryawan" class="fixed inset-0 bg-black bg-opacity-60 z-[999] flex items-center justify-center hidden-view backdrop-blur-sm transition-all duration-300">
@@ -369,7 +319,7 @@
           </div>
         </div>
       </div>
-      <span class="letter-anim">A</span><span class="letter-anim">B</span><span class="letter-anim">S</span><span class="letter-anim">E</span><span class="letter-anim">N</span><span class="letter-anim">&nbsp;</span><span class="letter-anim">' '</span><span class="letter-anim">1</span><span class="letter-anim">.</span><span class="letter-anim">4</span><span class="letter-anim">.</span><span class="letter-anim">4</span>
+      <span class="letter-anim">A</span><span class="letter-anim">B</span><span class="letter-anim">S</span><span class="letter-anim">E</span><span class="letter-anim">N</span><span class="letter-anim">&nbsp;</span><span class="letter-anim">' '</span><span class="letter-anim">1</span><span class="letter-anim">.</span><span class="letter-anim">4</span><span class="letter-anim">.</span><span class="letter-anim">2</span>
             <p class="text-gray-500 text-sm">Masuk dengan NIP & Password</p>    
     </div>
 
@@ -409,7 +359,7 @@
       <button onclick="toggleDesktopSidebar()" class="hidden md:block text-gray-600 hover:bg-gray-100 p-2 rounded-lg transition"><i data-lucide="menu"></i></button>
         <img src="https://static.wixstatic.com/media/35bdc2_d5057241e0654755a91239521f75214c~mv2.png"
        style="width:38px; height:38px;">
-        <h1 class="text-lg font-bold text-blue-600">KALIBER Absensi 1.4.4</h1>
+        <h1 class="text-lg font-bold text-blue-600">KALIBER Absensi 1.4</h1>
         
       </div>
       <div class="flex items-center gap-4">
@@ -489,16 +439,12 @@
                       <img id="previewMasuk" class="w-full max-w-[150px] rounded mx-auto hidden mt-1 border border-gray-300" />
                       <input type="hidden" id="fotoBase64Masuk">
                       
-                      <input type="hidden" id="faceVerifiedMasuk" value="false">
-                      <input type="hidden" id="faceScoreMasuk" value="">
-                      <button type="button" onclick="openFaceLiveModal('masuk')" class="bg-emerald-100 text-emerald-800 border border-emerald-200 px-3 py-2 rounded font-bold text-xs w-full hover:bg-emerald-200 mt-2 flex justify-center items-center gap-1 shadow-sm transition">
-                        <i data-lucide="scan-face" class="w-4 h-4"></i> Deteksi Wajah Live (Masuk)
-                      </button>
-                      <p id="infoWajahMasuk" class="text-[11px] text-gray-500 mt-1">Belum terverifikasi wajah live</p>
+                      <!-- Panggil openLiveCamera() alih-alih .click() -->
+                      <button type="button" onclick="openLiveCamera('previewMasuk', 'fotoBase64Masuk')" class="bg-blue-100 text-blue-700 border border-blue-200 px-3 py-2 rounded font-bold text-xs w-full hover:bg-blue-200 mt-2 flex justify-center items-center gap-1 shadow-sm transition"><i data-lucide="camera" class="w-4 h-4"></i> Buka Kamera</button>
                   </div>
               </div>
 
-              
+              <button id="btnKonfirmasiMasuk" onclick="submitKonfirmasiMasuk()" class="bg-green-600 text-white px-4 py-2 rounded-lg font-bold w-full hover:bg-green-700 transition disabled:opacity-50 disabled:cursor-not-allowed">Konfirmasi Masuk</button>
             </div>
           </div>
 
@@ -518,17 +464,12 @@
                     <img id="previewPulang" class="w-full max-w-[150px] rounded mx-auto hidden mt-1 border border-gray-300" />
                     <input type="hidden" id="fotoBase64Pulang">
                     
-                    <input type="hidden" id="faceVerifiedPulang" value="false">
-                    <input type="hidden" id="faceScorePulang" value="">
-                    <button type="button" onclick="openFaceLiveModal('pulang')" class="bg-emerald-100 text-emerald-800 border border-emerald-200 px-3 py-2 rounded font-bold text-xs w-full hover:bg-emerald-200 mt-2 flex justify-center items-center gap-1 shadow-sm transition">
-                      <i data-lucide="scan-face" class="w-4 h-4"></i> Deteksi Wajah Live (Pulang)
-                    </button>
-                    <p id="infoWajahPulang" class="text-[11px] text-gray-500 mt-1">Belum terverifikasi wajah live</p>
+                    <button type="button" onclick="openLiveCamera('previewPulang', 'fotoBase64Pulang')" class="bg-blue-100 text-blue-700 border border-blue-200 px-3 py-2 rounded font-bold text-xs w-full hover:bg-blue-200 mt-2 flex justify-center items-center gap-1 shadow-sm transition"><i data-lucide="camera" class="w-4 h-4"></i> Buka Kamera</button>                    
                 </div>
             </div>
 
             <div id="wrapTombolPulang" class="flex flex-col gap-3">
-              
+              <button id="btnKonfirmasiPulang" onclick="submitKonfirmasiPulang()" class="bg-blue-600 text-white px-4 py-2 rounded-lg font-bold w-full hover:bg-blue-700 transition disabled:opacity-50 disabled:cursor-not-allowed">Konfirmasi Pulang</button>
               <button onclick="goToPulangDinas()" class="bg-orange-50 text-orange-600 border border-orange-200 px-4 py-2 rounded-lg font-bold w-full hover:bg-orange-100 transition">Pulang Alasan Dinas</button>
             </div>
             
@@ -572,7 +513,7 @@
                 
                 <!-- Masuk (Lupa Pulang) -->
                 <div class="bg-blue-50 p-3 rounded-lg border border-blue-200">
-                    <div class="text-[10px] text-blue-700 font-bold uppercase tracking-wide">Lupa Pulang</div>
+                    <div class="text-[10px] text-blue-700 font-bold uppercase tracking-wide">Masuk (Ms)</div>
                     <div class="text-2xl font-black text-blue-600" id="rekMasuk">0</div>
                 </div>
                 
@@ -807,47 +748,63 @@
           </div>
         </section>
 
-        <!-- SECTION KOORDINATOR JADWAL UNIT -->
+        <!-- SECTION KOORDINATOR JADWAL UNIT & KESELURUHAN -->
         <section id="secKoorJadwal" class="hidden-view space-y-6">
-          <div class="bg-white p-6 rounded-xl shadow-sm">
-            <h2 class="text-xl font-bold mb-4">Setting Jadwal Unit: <span id="koorUnitTxt" class="text-blue-600"></span></h2>
-            <div class="flex flex-wrap gap-4 items-end mb-4 border-b pb-4">
-              <div>
-                <label class="block text-sm font-bold mb-1">Bulan</label>
-                <select id="koorJadBulan" class="p-2 border rounded w-32"></select>
-              </div>
-              <div>
-                <label class="block text-sm font-bold mb-1">Tahun</label>
-                <input type="number" id="koorJadTahun" class="p-2 border rounded w-24">
-              </div>
-              <button onclick="loadKoorJadwal()" class="bg-blue-600 text-white px-4 py-2 rounded font-bold hover:bg-blue-700 shadow-sm transition">Tampilkan Jadwal Unit</button>
-              
-              <!-- TOMBOL SIMPAN SAJA (TANPA PENGAJUAN) -->
-              <button onclick="simpanKoorJadwal()" class="bg-indigo-600 text-white px-4 py-2 rounded font-bold hover:bg-indigo-700 hidden-view shadow-sm transition flex items-center gap-2" id="btnSimpanKoorJadwal">
-                 <i data-lucide="save" class="w-4 h-4"></i> Simpan Data (Draft)
-              </button>
-            </div>
-            
-            <div class="mb-4 bg-gray-50 p-3 rounded-lg border border-gray-200 flex flex-col md:flex-row items-start justify-between gap-2">
-                <div>
-                   <span class="text-sm font-bold text-gray-700 flex items-center gap-1"><i data-lucide="info" class="w-4 h-4"></i> Petunjuk:</span>
-                   <p class="ml-5 text-xs text-gray-600 mt-1">Klik <b>Simpan Data</b> untuk menyimpan tanpa mengirimkan ke Admin. <br>Klik tombol <b>Ajukan</b> pada baris karyawan untuk menyerahkan jadwal tersebut agar disetujui Admin.</p>
-                </div>
-            </div>
+		  <div class="bg-white p-6 rounded-xl shadow-sm">
+			<div class="flex flex-wrap justify-between items-center mb-4 gap-2">
+			  <h2 class="text-xl font-bold">Setting & View Jadwal Unit: <span id="koorUnitTxt" class="text-blue-600"></span></h2>
+			  <!-- TAB / MODE PILIHAN VIEW JADWAL -->
+			  <div class="flex border rounded-lg overflow-hidden bg-gray-100 p-1 gap-1">
+				<button onclick="switchKoorJadwalMode('Unit')" id="btnKoorModeUnit" class="px-3 py-1.5 text-xs font-bold rounded-md bg-white text-blue-600 shadow-sm transition">Jadwal Unit</button>
+				<button onclick="switchKoorJadwalMode('Keseluruhan')" id="btnKoorModeKeseluruhan" class="px-3 py-1.5 text-xs font-bold rounded-md text-gray-600 hover:text-blue-600 transition">Jadwal Keseluruhan</button>
+			  </div>
+			</div>
 
-            <div class="max-h-[65vh] overflow-auto relative border border-gray-300 rounded-lg shadow-inner bg-white">
-              <table class="w-full text-xs border-collapse" id="tblKoorJadwalUI">
-                <thead class="sticky top-0 z-30 bg-gray-200 shadow-sm" id="thKoorJadwal"></thead>
-                <tbody id="tbKoorJadwal" class="divide-y divide-gray-200"></tbody>
-              </table>
-            </div>
+			<div class="flex flex-wrap gap-4 items-end mb-4 border-b pb-4">
+			  <div>
+				<label class="block text-sm font-bold mb-1">Bulan</label>
+				<select id="koorJadBulan" class="p-2 border rounded w-32 bg-white"></select>
+			  </div>
+			  <div>
+				<label class="block text-sm font-bold mb-1">Tahun</label>
+				<input type="number" id="koorJadTahun" class="p-2 border rounded w-24 bg-white">
+			  </div>
+			  
+			  <button onclick="loadKoorJadwal()" class="bg-blue-600 text-white px-4 py-2 rounded font-bold hover:bg-blue-700 shadow-sm transition flex items-center gap-1">
+				<i data-lucide="search" class="w-4 h-4"></i> Tampilkan Jadwal
+			  </button>
 
-            <div class="mt-4 bg-blue-50 p-4 rounded-lg border border-blue-100">
-               <h3 class="font-bold text-sm text-blue-800 mb-2">Keterangan Kode Shift:</h3>
-               <div id="ketShiftKoor" class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-2 text-xs text-gray-700"></div>
-            </div>
-          </div>
-        </section>
+			  <!-- TOMBOL DOWNLOAD JADWAL EXCEL FOR KOORDINATOR -->
+			  <button onclick="downloadKoorJadwalExcel()" class="bg-indigo-600 text-white px-4 py-2 rounded font-bold hover:bg-indigo-700 shadow-sm transition flex items-center gap-2" id="btnDownloadKoorJadwal">
+				<i data-lucide="download" class="w-4 h-4"></i> Download Jadwal
+			  </button>
+			  
+			  <!-- TOMBOL SIMPAN SAJA (DRAFT) -->
+			  <button onclick="simpanKoorJadwal()" class="bg-green-600 text-white px-4 py-2 rounded font-bold hover:bg-green-700 hidden-view shadow-sm transition flex items-center gap-2" id="btnSimpanKoorJadwal">
+				<i data-lucide="save" class="w-4 h-4"></i> Simpan Data (Draft)
+			  </button>
+			</div>
+			
+			<div class="mb-4 bg-gray-50 p-3 rounded-lg border border-gray-200 flex flex-col md:flex-row items-start justify-between gap-2" id="infoKoorPetunjuk">
+				<div>
+				   <span class="text-sm font-bold text-gray-700 flex items-center gap-1"><i data-lucide="info" class="w-4 h-4"></i> Petunjuk:</span>
+				   <p class="ml-5 text-xs text-gray-600 mt-1">Klik <b>Simpan Data</b> untuk menyimpan tanpa mengirimkan ke Admin. <br>Klik tombol <b>Ajukan</b> pada baris karyawan untuk menyerahkan jadwal tersebut agar disetujui Admin.</p>
+				</div>
+			</div>
+
+			<div class="max-h-[65vh] overflow-auto relative border border-gray-300 rounded-lg shadow-inner bg-white">
+			  <table class="w-full text-xs border-collapse" id="tblKoorJadwalUI">
+				<thead class="sticky top-0 z-30 bg-gray-200 shadow-sm" id="thKoorJadwal"></thead>
+				<tbody id="tbKoorJadwal" class="divide-y divide-gray-200"></tbody>
+			  </table>
+			</div>
+
+			<div class="mt-4 bg-blue-50 p-4 rounded-lg border border-blue-100">
+			   <h3 class="font-bold text-sm text-blue-800 mb-2">Keterangan Kode Shift:</h3>
+			   <div id="ketShiftKoor" class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-2 text-xs text-gray-700"></div>
+			</div>
+		  </div>
+		</section>
 
         <!-- SECTION PENGAJUAN (Bisa Approval untuk Kepegawaian/Kepala/Admin) -->
         <section id="secPengajuan" class="hidden-view space-y-6">
@@ -1091,11 +1048,11 @@
         <section id="secAdminKaryawan" class="hidden-view space-y-6">
           <div class="bg-white p-6 rounded-xl shadow-sm">
             <h2 class="text-xl font-bold mb-4">Kelola Data Pengguna / Karyawan</h2>
-              <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-4">
-              <input type="text" id="akNip" placeholder="NIP" class="p-2 border rounded text-sm">
-              <input type="text" id="akNama" placeholder="Nama Lengkap" class="p-2 border rounded text-sm">
-              <input type="password" id="akPass" placeholder="Password" class="p-2 border rounded text-sm">
-              <select id="akRole" class="p-2 border rounded text-sm bg-white">
+            <div class="grid grid-cols-1 md:grid-cols-5 gap-4 mb-4">
+              <input type="text" id="akNip" placeholder="NIP" class="p-2 border rounded">
+              <input type="text" id="akNama" placeholder="Nama Lengkap" class="p-2 border rounded">
+              <input type="password" id="akPass" placeholder="Password" class="p-2 border rounded">
+              <select id="akRole" class="p-2 border rounded">
                 <option value="Karyawan">Karyawan</option>
                 <option value="Admin">Admin</option>
                 <option value="Scanner">Scanner</option>
@@ -1103,7 +1060,7 @@
                 <option value="Kepala">Kepala</option>
                 <option value="Koordinator">Koordinator</option>
               </select>
-              <select id="akUnit" class="p-2 border rounded text-sm bg-white">
+              <select id="akUnit" class="p-2 border rounded">
                 <option value="">Pilih Unit...</option>
                 <option value="Managemen">Managemen</option>
                 <option value="Perawat">Perawat</option>
@@ -1113,43 +1070,16 @@
                 <option value="Bidan Desa">Bidan Desa</option>
                 <option value="Pendaftaran">Pendaftaran</option>
               </select>
-              <select id="akTugasApel" class="p-2 border rounded text-sm bg-white">
-                <option value="">Tugas Apel (Opsional)...</option>
-                <option value="Pemimpin">Pemimpin</option>
-                <option value="Pembina">Pembina</option>
-              </select>
-              <select id="akRuangBertugas" class="p-2 border rounded text-sm bg-white">
-                <option value="">Ruang Bertugas (Dalam Gedung)...</option>
-              </select>
-              <div class="flex flex-col justify-center">
-                <input type="hidden" id="akFaceDescriptor">
-                <button type="button" onclick="openFaceLiveModal('register_admin')" class="bg-indigo-50 text-indigo-700 border border-indigo-200 px-3 py-2 rounded text-xs font-bold hover:bg-indigo-100 flex items-center justify-center gap-1">
-                  <i data-lucide="scan-face" class="w-4 h-4"></i> Rekam Wajah
-                </button>
-                <span id="akFaceStatus" class="text-[10px] text-gray-500 mt-1 text-center">Wajah belum direkam</span>
-              </div>
             </div>
             <p class="text-xs text-gray-500 mb-4">* Pastikan memilih Unit yang sesuai, khusus untuk role <span class="font-bold text-gray-700">Koordinator</span>, ia akan mengelola unit tersebut.</p>
             <button onclick="simpanKaryawan()" class="bg-blue-600 text-white px-4 py-2 rounded font-bold hover:bg-blue-700">Simpan Pengguna</button>
           </div>
           <div class="bg-white p-6 rounded-xl shadow-sm table-container">
             <table class="w-full text-sm border text-left">
-              <thead class="bg-gray-100">
-                <tr>
-                  <th class="p-2">NIP</th>
-                  <th class="p-2">Nama</th>
-                  <th class="p-2">Role</th>
-                  <th class="p-2">Unit</th>
-                  <th class="p-2">Tugas Apel</th>
-                  <th class="p-2">Ruang Bertugas</th>
-                  <th class="p-2 text-center">Wajah</th>
-                  <th class="p-2 text-center">Aksi</th>
-                </tr>
-              </thead>
+              <thead class="bg-gray-100"><tr><th class="p-2">NIP</th><th class="p-2">Nama</th><th class="p-2">Role</th><th class="p-2">Unit</th><th class="p-2 text-center">Aksi</th></tr></thead>
               <tbody id="tbKaryawan" class="divide-y"></tbody>
             </table>
           </div>
-
         </section>
 
         <!-- SECTION ADMIN: SHIFT -->
@@ -1531,22 +1461,6 @@
                 <label class="block text-sm font-medium text-gray-500 mb-1">Unit / Bagian</label>
                 <div id="profUnit" class="font-bold text-gray-800">-</div>
               </div>
-              <div>
-                <label class="block text-sm font-medium text-gray-500 mb-1">Tugas Apel</label>
-                <div id="profTugasApel" class="font-bold text-gray-800">-</div>
-              </div>
-              <div>
-                <label class="block text-sm font-medium text-gray-500 mb-1">Ruang Bertugas</label>
-                <div id="profRuangBertugas" class="font-bold text-gray-800">-</div>
-              </div>
-            </div>
-
-            <div class="border-t pt-4 mb-6">
-              <h3 class="font-bold text-lg mb-2">Data Wajah (Verifikasi Live)</h3>
-              <p id="profFaceStatus" class="text-xs text-gray-600 mb-3">Status: Memeriksa data wajah...</p>
-              <button id="btnUpdateFaceProfile" type="button" onclick="openFaceLiveModal('update_profile')" class="bg-emerald-600 text-white px-4 py-2 rounded font-bold text-sm hover:bg-emerald-700 inline-flex items-center gap-2">
-                <i data-lucide="scan-face" class="w-4 h-4"></i> Perbaharui Data Wajah
-              </button>
             </div>
 
             <h3 class="font-bold text-lg mb-4 border-t pt-4">Ganti Password</h3>
@@ -1572,12 +1486,12 @@
     // ==========================================
     // 1. KONFIGURASI API & FETCH WRAPPER (ANTI HANG)
     // ==========================================
-    const GAS_URL = 'https://script.google.com/macros/s/AKfycbybYZJrOg9Edyvjx3iKlD7Sz5GVDXMI0hsiG2f2CCORcDireR09eWemqCPjrQ_fHhYZag/exec'; // Pastikan URL Anda benar
+    const GAS_URL = 'https://script.google.com/macros/s/AKfycbzRiFUhtTewABZg129a0nKfX6qt_WQ009WLUB-FOB7v1fO5WCpIjsgugh_Xh-kOZ3e80Q/exec'; // Pastikan URL Anda benar
 
     async function gasApi(action, params = {}) {
       // Buat controller untuk membatasi waktu loading (Timeout 15 detik)
       const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 15000); 
+      const timeoutId = setTimeout(() => controller.abort(), 25000); 
 
       try {
         const response = await fetch(GAS_URL, {
@@ -1953,21 +1867,10 @@
     }
 
     function loadProfil() {
-      if (!currentUser) return;
-
-      const setText = (id, val) => {
-        const el = document.getElementById(id);
-        if (el) el.innerText = val || '-';
-      };
-
-      setText('profNip', currentUser.nip);
-      setText('profNama', currentUser.nama);
-      setText('profRole', currentUser.role);
-      setText('profUnit', currentUser.unit);
-      setText('profTugasApel', currentUser.tugasApel);
-      setText('profRuangBertugas', currentUser.ruangBertugas);
-
-      updateProfileFaceStatus(currentUser);
+      document.getElementById('profNip').innerText = currentUser.nip;
+      document.getElementById('profNama').innerText = currentUser.nama;
+      document.getElementById('profRole').innerText = currentUser.role;
+      document.getElementById('profUnit').innerText = currentUser.unit || '-';
     }
 
     function submitGantiPassword() {
@@ -2088,7 +1991,7 @@
     // ==========================================
     function loadStatusBeranda() {
       // 1. Muat tabel bawah paralel (tanpa menunggu status)
-      loadDaftarKehadiranHariIni(); 
+      //loadDaftarKehadiranHariIni(); 
       
       const badge = document.getElementById('statusAbsenBadge');
       badge.innerHTML = "Memuat... <div class='loader !w-3 !h-3 !border-2 !border-t-white inline-block ml-1'></div>";
@@ -2433,58 +2336,23 @@
       }
     }
 
-    function submitKonfirmasiMasuk(options = {}) {
-      const autoSubmitted = !!options.autoSubmitted;
+    function submitKonfirmasiMasuk() {
       const fotoData = document.getElementById('fotoBase64Masuk').value;
-      if (!fotoData) {
-        isAutoSubmittingAttendance = false;
-        return alert("Silahkan ambil foto selfie Masuk terlebih dahulu!");
-      }
-
-      if (isPengajuanLocked) {
-        isAutoSubmittingAttendance = false;
-        const msg = "Konfirmasi masuk terkunci karena ada pengajuan aktif.";
-        return autoSubmitted ? toastManager.finish(toastManager.show("Konfirmasi Masuk"), false, msg) : alert(msg);
-      }
+      if (!fotoData) return alert("Silahkan ambil foto selfie Masuk terlebih dahulu!"); 
 
       const btn = document.getElementById('btnKonfirmasiMasuk');
-      if (btn) { btn.disabled = true; btn.innerHTML = "Memproses..."; }
-
+      btn.disabled = true; btn.innerHTML = "Memproses...";
+      
       const jenis = document.getElementById('kfpJenisLokasi').value;
       const ruang = document.getElementById('kfpRuangan').value;
       const ket = document.getElementById('kfpKetLuar').value;
-
-      if (jenis === 'Dalam Gedung' && currentJarakGps !== undefined && currentJarakGps > 100) {
-        isAutoSubmittingAttendance = false;
-        if (btn) { btn.disabled = false; btn.innerHTML = "Konfirmasi Masuk"; }
-        const msg = "Di luar radius 100m untuk Dalam Gedung. Ubah ke Luar Gedung atau mendekat ke Puskesmas.";
-        return autoSubmitted ? toastManager.finish(toastManager.show("Konfirmasi Masuk"), false, msg) : alert(msg);
-      }
-
+      
       getGPS((lat, lon) => {
-        let tid = toastManager.show(autoSubmitted ? "Verifikasi sukses, mengirim konfirmasi masuk..." : "Menyimpan konfirmasi & Foto...");
-        gasApi('konfirmasiMasuk', {
-          nip: currentUser.nip,
-          userLat: lat,
-          userLon: lon,
-          jenisLokasi: jenis,
-          ruangan: ruang,
-          ketLuar: ket,
-          fotoData,
-          faceVerified: document.getElementById('faceVerifiedMasuk')?.value === 'true',
-          faceScore: document.getElementById('faceScoreMasuk')?.value || ''
-        }).then(res => {
+        let tid = toastManager.show("Menyimpan konfirmasi & Foto...");
+        gasApi('konfirmasiMasuk', { nip: currentUser.nip, userLat: lat, userLon: lon, jenisLokasi: jenis, ruangan: ruang, ketLuar: ket, fotoData }).then(res => {
           toastManager.finish(tid, res.success, res.message);
-          isAutoSubmittingAttendance = false;
-          if (res.success) {
-            loadStatusBeranda();
-          } else if (btn) {
-            btn.disabled = false;
-            btn.innerHTML = "Konfirmasi Masuk";
-          }
-        }).catch(() => {
-          isAutoSubmittingAttendance = false;
-          if (btn) { btn.disabled = false; btn.innerHTML = "Konfirmasi Masuk"; }
+          if(res.success) { loadStatusBeranda(); } 
+          else { btn.disabled = false; btn.innerHTML = "Konfirmasi Masuk"; }
         });
       });
     }
@@ -2492,41 +2360,20 @@
     function submitKonfirmasiPulang() { document.getElementById('confirmOverlay').classList.remove('hidden-view'); }
     function closeConfirm() { document.getElementById('confirmOverlay').classList.add('hidden-view'); }
 
-    function proceedKonfirmasiPulang(options = {}) {
-      const autoSubmitted = !!options.autoSubmitted;
+    function proceedKonfirmasiPulang() {
       const fotoData = document.getElementById('fotoBase64Pulang').value;
-      if (!fotoData) {
-        isAutoSubmittingAttendance = false;
-        closeConfirm();
-        return alert("Silahkan ambil foto selfie Pulang terlebih dahulu di form!");
-      }
+      if (!fotoData) { closeConfirm(); return alert("Silahkan ambil foto selfie Pulang terlebih dahulu di form!"); }
 
       const btn = document.getElementById('btnProsesPulang');
-      const btnPulangUtama = document.getElementById('btnKonfirmasiPulang');
-      if (btn) { btn.disabled = true; btn.innerHTML = "Memproses..."; }
-      if (btnPulangUtama) { btnPulangUtama.disabled = true; btnPulangUtama.innerHTML = "Memproses..."; }
-
+      btn.disabled = true; btn.innerHTML = "Memproses...";
+      
       getGPS((lat, lon) => {
-        let tid = toastManager.show(autoSubmitted ? "Verifikasi sukses, mengirim konfirmasi pulang..." : "Memproses checkout & Foto...");
-        gasApi('konfirmasiPulang', {
-          nip: currentUser.nip,
-          userLat: lat,
-          userLon: lon,
-          fotoData,
-          faceVerified: document.getElementById('faceVerifiedPulang')?.value === 'true',
-          faceScore: document.getElementById('faceScorePulang')?.value || ''
-        }).then(res => {
+        let tid = toastManager.show("Memproses checkout & Foto...");
+        gasApi('konfirmasiPulang', { nip: currentUser.nip, userLat: lat, userLon: lon, fotoData }).then(res => {
           toastManager.finish(tid, res.success, res.message);
-          isAutoSubmittingAttendance = false;
-          if (btn) { btn.disabled = false; btn.innerHTML = "Ya"; }
-          if (btnPulangUtama) { btnPulangUtama.disabled = false; btnPulangUtama.innerHTML = "Konfirmasi Pulang"; }
+          btn.disabled = false; btn.innerHTML = "Ya";
           closeConfirm();
-          if (res.success) loadStatusBeranda();
-        }).catch(() => {
-          isAutoSubmittingAttendance = false;
-          if (btn) { btn.disabled = false; btn.innerHTML = "Ya"; }
-          if (btnPulangUtama) { btnPulangUtama.disabled = false; btnPulangUtama.innerHTML = "Konfirmasi Pulang"; }
-          closeConfirm();
+          if(res.success) loadStatusBeranda();
         });
       });
     }
@@ -5004,540 +4851,198 @@ function downloadJadwalExcel() {
             console.error("Terjadi kegagalan koneksi API Rekap: ", err);
         });
     }
-
-    // ==========================================
-    // LIVE FACE DETECTION (face-api.js)
-    // ==========================================
-      const FACE_MODEL_URL = 'https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.13/model';
-      const FACE_MATCH_THRESHOLD = 0.55;
-      const SMILE_THRESHOLD = 0.65;
-
-      let faceModelsLoaded = false;
-      let faceStream = null;
-      let faceFacingMode = 'user';
-      let faceMode = null; // 'masuk' | 'pulang' | 'register_admin' | 'edit_admin' | 'update_profile'
-      let faceDetectLoopId = null;
-
-      let latestLiveDescriptor = null;
-      let latestLiveDistance = null;
-      let latestLiveMatched = false;
-
-      // State Auto-Capture
-      let autoCaptureEnabled = true;
-      let autoCaptureTriggered = false;
-      let consecutiveMatchCount = 0;
-      const REQUIRED_CONSECUTIVE_MATCHES = 2;
-
-      // State Active Liveness
-      let livenessSteps = [];
-      let livenessStepIndex = 0;
-      let savedFrontDescriptor = null;
-      let isAutoSubmittingAttendance = false;
-
-      function resetAutoCaptureState() {
-        autoCaptureTriggered = false;
-        consecutiveMatchCount = 0;
-      }
-
-      function initLivenessSequence(mode) {
-        livenessStepIndex = 0;
-        savedFrontDescriptor = null;
-
-        if (mode === 'register_admin' || mode === 'edit_admin' || mode === 'update_profile') {
-          livenessSteps = ['center', 'left', 'right', 'smile'];
-        } else {
-          const randomTurn = Math.random() < 0.5 ? 'left' : 'right';
-          livenessSteps = [randomTurn, 'smile'];
-        }
-      }
-
-      function getStepInstruction(step) {
-        if (step === 'center') return 'Posisikan wajah di dalam lingkaran';
-        if (step === 'left') return 'Tengok ke KIRI';
-        if (step === 'right') return 'Tengok ke KANAN';
-        if (step === 'smile') return 'Silahkan SENYUM';
-        return 'Verifikasi wajah selesai';
-      }
-
-      function getHeadYawState(landmarks, isMirrored) {
-        const noseTip = landmarks.getNose()[3];
-        const jaw = landmarks.getJawOutline();
-        const leftEdge = jaw[0];
-        const rightEdge = jaw[16];
-        const faceWidth = Math.max(1, rightEdge.x - leftEdge.x);
-        let ratio = (noseTip.x - leftEdge.x) / faceWidth;
-        if (isMirrored) ratio = 1 - ratio;
-
-        if (ratio < 0.36) return 'left';
-        if (ratio > 0.64) return 'right';
-        return 'center';
-      }
-
-      function computeEuclideanDistance(descA, descB) {
-        if (!Array.isArray(descA) || !Array.isArray(descB) || descA.length !== descB.length) {
-          return null;
-        }
-        let sumSq = 0;
-        for (let i = 0; i < descA.length; i++) {
-          const diff = Number(descA[i]) - Number(descB[i]);
-          sumSq += diff * diff;
-        }
-        return Math.sqrt(sumSq);
-      }
-
-      function syncCaptureButtonVisibility() {
-        const btn = document.getElementById('btnCaptureFaceLive');
-        if (!btn) return;
-
-        let canShow = false;
-        if (faceMode === 'masuk' || faceMode === 'pulang') {
-          if (autoCaptureEnabled) {
-            canShow = false;
-          } else {
-            const hasRef = !!(currentUser && currentUser.faceDescriptor);
-            canShow = hasRef ? Boolean(latestLiveDescriptor && latestLiveMatched) : Boolean(latestLiveDescriptor);
-          }
-        } else {
-          canShow = Boolean(latestLiveDescriptor);
-        }
-
-        btn.classList.toggle('hidden', !canShow);
-      }
-
-      function toggleAutoCaptureFace() {
-        autoCaptureEnabled = !autoCaptureEnabled;
-        resetAutoCaptureState();
-
-        const btn = document.getElementById('btnToggleAutoCapture');
-        const txt = document.getElementById('txtAutoCaptureStatus');
-        if (txt) txt.innerText = autoCaptureEnabled ? 'Auto-Capture: ON' : 'Auto-Capture: OFF';
-        if (btn) {
-          btn.className = autoCaptureEnabled
-            ? "px-3.5 py-2.5 bg-gray-800 border border-emerald-500/50 text-emerald-300 font-bold rounded-full text-xs flex items-center gap-1.5 hover:bg-gray-700 transition"
-            : "px-3.5 py-2.5 bg-gray-800 border border-gray-600 text-gray-400 font-bold rounded-full text-xs flex items-center gap-1.5 hover:bg-gray-700 transition";
-        }
-        syncCaptureButtonVisibility();
-      }
-
-      async function ensureFaceModelsLoaded() {
-        if (faceModelsLoaded) return true;
-        if (typeof faceapi === 'undefined') {
-          alert("Pustaka face-api.js belum termuat. Periksa koneksi internet.");
-          return false;
-        }
-        const statusEl = document.getElementById('faceLiveStatus');
-        if (statusEl) statusEl.innerText = "Memuat model deteksi, landmark, ekspresi & wajah...";
-        await Promise.all([
-          faceapi.nets.tinyFaceDetector.loadFromUri(FACE_MODEL_URL),
-          faceapi.nets.faceLandmark68Net.loadFromUri(FACE_MODEL_URL),
-          faceapi.nets.faceRecognitionNet.loadFromUri(FACE_MODEL_URL),
-          faceapi.nets.faceExpressionNet.loadFromUri(FACE_MODEL_URL)
-        ]);
-        faceModelsLoaded = true;
-        return true;
-      }
-
-      async function openFaceLiveModal(mode) {
-        faceMode = mode;
-        latestLiveDescriptor = null;
-        latestLiveDistance = null;
-        latestLiveMatched = false;
-        resetAutoCaptureState();
-        initLivenessSequence(mode);
-
-        const titleEl = document.getElementById('faceLiveTitle');        
-        const bannerEl = document.getElementById('faceInstructionBanner');
-
-        if (bannerEl) bannerEl.innerText = getStepInstruction(livenessSteps[0] || 'center');
-
-        if (mode === 'masuk') {
-          titleEl.innerText = 'Deteksi Wajah Live — Konfirmasi Masuk';
-          
-        } else if (mode === 'pulang') {
-          titleEl.innerText = 'Deteksi Wajah Live — Konfirmasi Pulang';
-          
-        } else if (mode === 'update_profile') {
-          titleEl.innerText = 'Perbaharui Data Wajah Profil';
-          
-        } else {
-          titleEl.innerText = 'Rekam Data Wajah Karyawan';
-          btnTxtEl.innerText = 'Rekam Descriptor Wajah';
-        }
-
-        const canAuto = (mode === 'masuk' || mode === 'pulang');
-        const autoBtn = document.getElementById('btnToggleAutoCapture');
-        if (autoBtn) autoBtn.classList.toggle('hidden', !canAuto);
-
-        syncCaptureButtonVisibility();
-        document.getElementById('faceLiveOverlay').classList.remove('hidden-view');
-        if (typeof lucide !== 'undefined') lucide.createIcons();
-
-        const ok = await ensureFaceModelsLoaded();
-        if (!ok) return closeFaceLiveModal();
-
-        await startFaceCameraLoop();
-      }
-
-      async function startFaceCameraLoop() {
-        stopFaceLoopOnly();
-        if (faceStream) {
-          faceStream.getTracks().forEach(t => t.stop());
-        }
-        try {
-          faceStream = await navigator.mediaDevices.getUserMedia({
-            video: { facingMode: faceFacingMode },
-            audio: false
-          });
-          const video = document.getElementById('faceLiveVideo');
-          video.srcObject = faceStream;
-          video.style.transform = faceFacingMode === 'user' ? 'scaleX(-1)' : 'none';
-          const overlayCanvas = document.getElementById('faceOverlayCanvas');
-          overlayCanvas.style.transform = faceFacingMode === 'user' ? 'scaleX(-1)' : 'none';
-
-          video.onloadedmetadata = () => {
-            overlayCanvas.width = video.videoWidth || 640;
-            overlayCanvas.height = video.videoHeight || 480;
-            runLiveFaceDetection();
-          };
-        } catch (err) {
-          alert("Gagal mengakses kamera: " + err.message);
-          closeFaceLiveModal();
-        }
-      }
-
-      function runLiveFaceDetection() {
-        const video = document.getElementById('faceLiveVideo');
-        const canvas = document.getElementById('faceOverlayCanvas');
-        const badge = document.getElementById('faceMatchBadge');
-        const statusEl = document.getElementById('faceLiveStatus');
-        const banner = document.getElementById('faceInstructionBanner');
-        const guideCircle = document.getElementById('faceGuideCircle');
-
-        if (!video || !canvas || document.getElementById('faceLiveOverlay').classList.contains('hidden-view')) return;
-
-        const ctx = canvas.getContext('2d');
-        const opts = new faceapi.TinyFaceDetectorOptions({ inputSize: 224, scoreThreshold: 0.5 });
-
-        const step = async () => {
-          if (document.getElementById('faceLiveOverlay').classList.contains('hidden-view')) return;
-
-          const activeStep = livenessSteps[livenessStepIndex] || 'smile';
-          if (banner) banner.innerText = getStepInstruction(activeStep);
-
-          if (video.readyState === 4 && video.videoWidth > 0 && video.videoHeight > 0) {
-            const detection = await faceapi
-              .detectSingleFace(video, opts)
-              .withFaceLandmarks()
-              .withFaceDescriptor()
-              .withFaceExpressions();
-
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-            if (detection) {
-              const resized = faceapi.resizeResults(detection, { width: canvas.width, height: canvas.height });
-              faceapi.draw.drawDetections(canvas, resized);
-
-              const descriptorArr = Array.from(detection.descriptor);
-              const yaw = getHeadYawState(detection.landmarks, faceFacingMode === 'user');
-              const happyScore = detection.expressions ? (detection.expressions.happy || 0) : 0;
-              const isSmiling = happyScore > SMILE_THRESHOLD;
-
-              const box = detection.detection.box;
-              const cx = (box.x + box.width / 2) / video.videoWidth;
-              const cy = (box.y + box.height / 2) / video.videoHeight;
-              const inCircle = cx > 0.22 && cx < 0.78 && cy > 0.12 && cy < 0.88;
-
-              if (yaw === 'center' && inCircle) {
-                savedFrontDescriptor = descriptorArr;
-              }
-
-              let stepPassed = false;
-              if (activeStep === 'center' && inCircle && yaw === 'center') stepPassed = true;
-              if (activeStep === 'left' && yaw === 'left') stepPassed = true;
-              if (activeStep === 'right' && yaw === 'right') stepPassed = true;
-              if (activeStep === 'smile' && isSmiling) stepPassed = true;
-
-              if (guideCircle) {
-                guideCircle.classList.toggle('border-emerald-400', stepPassed);
-                guideCircle.classList.toggle('border-white/80', !stepPassed);
-              }
-
-              const descForVerify = savedFrontDescriptor || descriptorArr;
-              latestLiveDescriptor = descForVerify;
-
-              if (faceMode === 'masuk' || faceMode === 'pulang') {
-                const refDescriptor = currentUser && currentUser.faceDescriptor ? currentUser.faceDescriptor : null;
-                if (refDescriptor) {
-                  const dist = computeEuclideanDistance(refDescriptor, descForVerify);
-                  latestLiveDistance = dist;
-                  latestLiveMatched = dist !== null && dist <= FACE_MATCH_THRESHOLD;
-                } else {
-                  latestLiveMatched = true;
-                  latestLiveDistance = null;
-                }
-              } else {
-                latestLiveMatched = true;
-                latestLiveDistance = null;
-              }
-
-              if (stepPassed) {
-                livenessStepIndex++;
-
-                if (livenessStepIndex >= livenessSteps.length) {
-                  if (faceMode === 'masuk' || faceMode === 'pulang') {
-                    if (latestLiveMatched) {
-                      consecutiveMatchCount++;
-                      badge.className = "inline-block px-3 py-1.5 rounded-full text-xs font-bold bg-emerald-600 text-white";
-                      badge.innerText = latestLiveDistance !== null
-                        ? `Liveness & Wajah Cocok (Jarak: ${latestLiveDistance.toFixed(2)})`
-                        : "Liveness Berhasil (Belum Ada Referensi Profil)";
-
-                      if (autoCaptureEnabled && !autoCaptureTriggered) {
-                        statusEl.innerText = "Wajah cocok — mengambil foto otomatis...";
-                        if (consecutiveMatchCount >= REQUIRED_CONSECUTIVE_MATCHES) {
-                          autoCaptureTriggered = true;
-                          syncCaptureButtonVisibility();
-                          captureFaceLiveFrame({ isAuto: true });
-                          return;
-                        }
-                      } else {
-                        statusEl.innerText = "Verifikasi liveness & kecocokan wajah berhasil.";
-                        syncCaptureButtonVisibility();
-                      }
-                    } else {
-                      consecutiveMatchCount = 0;
-                      // Ulangi dari tahap senyum jika wajah belum cocok
-                      livenessStepIndex = Math.max(0, livenessSteps.length - 1);
-                      badge.className = "inline-block px-3 py-1.5 rounded-full text-xs font-bold bg-amber-600 text-white";
-                      badge.innerText = `Wajah Belum Cocok (Jarak: ${latestLiveDistance !== null ? latestLiveDistance.toFixed(2) : '-'})`;
-                      statusEl.innerText = "Liveness terdeteksi, namun wajah belum cocok dengan profil.";
-                      syncCaptureButtonVisibility();
-                    }
-                  } else {
-                    // Mode registrasi / perbarui wajah: langsung rekam otomatis saat semua tahap selesai
-                    if (!autoCaptureTriggered) {
-                      autoCaptureTriggered = true;
-                      badge.className = "inline-block px-3 py-1.5 rounded-full text-xs font-bold bg-emerald-600 text-white";
-                      badge.innerText = "Semua Tahap Liveness Berhasil — Merekam Wajah...";
-                      captureFaceLiveFrame({ isAuto: true });
-                      return;
-                    }
-                  }
-                } else {
-                  statusEl.innerText = `Tahap ${livenessStepIndex}/${livenessSteps.length} selesai. Lanjut ke tahap berikutnya.`;
-                  syncCaptureButtonVisibility();
-                }
-              } else {
-                consecutiveMatchCount = 0;
-                badge.className = "inline-block px-3 py-1.5 rounded-full text-xs font-bold bg-gray-800/90 text-white border border-gray-600";
-                badge.innerText = `Tahap ${Math.min(livenessStepIndex + 1, livenessSteps.length)}/${livenessSteps.length}: ${getStepInstruction(activeStep)}`;
-                statusEl.innerText = "Ikuti perintah pada layar.";
-                syncCaptureButtonVisibility();
-              }
-            } else {
-              latestLiveDescriptor = null;
-              latestLiveMatched = false;
-              consecutiveMatchCount = 0;
-              if (guideCircle) {
-                guideCircle.classList.remove('border-emerald-400');
-                guideCircle.classList.add('border-white/80');
-              }
-              syncCaptureButtonVisibility();
-              badge.className = "inline-block px-3 py-1.5 rounded-full text-xs font-bold bg-gray-800/90 text-gray-200 border border-gray-600";
-              badge.innerText = "Wajah belum terdeteksi...";
-              statusEl.innerText = "Arahkan wajah ke kamera...";
-            }
-          }
-
-          faceDetectLoopId = requestAnimationFrame(step);
-        };
-
-        faceDetectLoopId = requestAnimationFrame(step);
-      }
-
-      function captureFaceLiveFrame(options = {}) {
-        const isAuto = !!options.isAuto;
-        if (!latestLiveDescriptor) {
-          if (!isAuto) alert("Wajah belum terdeteksi secara live.");
-          return;
-        }
-
-        if ((faceMode === 'masuk' || faceMode === 'pulang') && currentUser && currentUser.faceDescriptor && !latestLiveMatched) {
-          if (!isAuto) alert("Wajah belum cocok dengan data profil.");
-          return;
-        }
-
-        const video = document.getElementById('faceLiveVideo');
-        const capCanvas = document.getElementById('faceCaptureCanvas');
-        const ctx = capCanvas.getContext('2d');
-
-        const MAX_WIDTH = 600;
-        let width = video.videoWidth || 640;
-        let height = video.videoHeight || 480;
-        if (width > MAX_WIDTH) {
-          height *= MAX_WIDTH / width;
-          width = MAX_WIDTH;
-        }
-        capCanvas.width = width;
-        capCanvas.height = height;
-
-        if (faceFacingMode === 'user') {
-          ctx.translate(capCanvas.width, 0);
-          ctx.scale(-1, 1);
-        }
-        ctx.drawImage(video, 0, 0, width, height);
-        const base64Full = capCanvas.toDataURL('image/jpeg', 0.7);
-        const base64Clean = base64Full.split(',')[1];
-
-        if (faceMode === 'masuk') {
-          document.getElementById('previewMasuk').src = base64Full;
-          document.getElementById('previewMasuk').classList.remove('hidden');
-          document.getElementById('fotoBase64Masuk').value = base64Clean;
-          document.getElementById('faceVerifiedMasuk').value = latestLiveMatched ? 'true' : 'false';
-          document.getElementById('faceScoreMasuk').value = latestLiveDistance !== null ? latestLiveDistance.toFixed(4) : '';
-          const infoEl = document.getElementById('infoWajahMasuk');
-          if (infoEl) {
-            infoEl.innerText = (isAuto ? "[Auto] " : "") + (latestLiveMatched
-              ? `Terverifikasi Live (${latestLiveDistance !== null ? 'Jarak ' + latestLiveDistance.toFixed(2) : 'Deteksi Wajah'})`
-              : `Terdeteksi Live — Belum Cocok`);
-          }
-          closeFaceLiveModal();
-
-          if (latestLiveMatched && !isAutoSubmittingAttendance) {
-            isAutoSubmittingAttendance = true;
-            submitKonfirmasiMasuk({ autoSubmitted: true });
-          }
-        } else if (faceMode === 'pulang') {
-          document.getElementById('previewPulang').src = base64Full;
-          document.getElementById('previewPulang').classList.remove('hidden');
-          document.getElementById('fotoBase64Pulang').value = base64Clean;
-          document.getElementById('faceVerifiedPulang').value = latestLiveMatched ? 'true' : 'false';
-          document.getElementById('faceScorePulang').value = latestLiveDistance !== null ? latestLiveDistance.toFixed(4) : '';
-          const infoEl = document.getElementById('infoWajahPulang');
-          if (infoEl) {
-            infoEl.innerText = (isAuto ? "[Auto] " : "") + (latestLiveMatched
-              ? `Terverifikasi Live (${latestLiveDistance !== null ? 'Jarak ' + latestLiveDistance.toFixed(2) : 'Deteksi Wajah'})`
-              : `Terdeteksi Live — Belum Cocok`);
-          }
-          closeFaceLiveModal();
-
-          if (latestLiveMatched && !isAutoSubmittingAttendance) {
-            isAutoSubmittingAttendance = true;
-            proceedKonfirmasiPulang({ autoSubmitted: true });
-          }
-        } else if (faceMode === 'register_admin') {
-          document.getElementById('akFaceDescriptor').value = JSON.stringify(latestLiveDescriptor);
-          const st = document.getElementById('akFaceStatus');
-          if (st) {
-            st.innerText = "Wajah siap disimpan (128-d)";
-            st.className = "text-[10px] text-emerald-600 font-bold mt-1 text-center";
-          }
-          closeFaceLiveModal();
-        } else if (faceMode === 'edit_admin') {
-          document.getElementById('editKarFaceDescriptor').value = JSON.stringify(latestLiveDescriptor);
-          const st = document.getElementById('editKarFaceStatus');
-          if (st) {
-            st.innerText = "Wajah baru siap diperbarui";
-            st.className = "text-[10px] text-emerald-600 font-bold mt-1 text-center";
-          }
-          closeFaceLiveModal();
-        } else if (faceMode === 'update_profile') {
-          const descriptorToSave = latestLiveDescriptor;
-          closeFaceLiveModal();
-          const tid = toastManager.show("Menyimpan data wajah ke profil...");
-          gasApi('saveFaceDescriptor', { nip: currentUser.nip, faceDescriptor: descriptorToSave }).then(res => {
-            toastManager.finish(tid, res.success, res.message);
-            if (res.success) {
-              currentUser.faceDescriptor = descriptorToSave;
-              currentUser.hasFace = true;
-              localStorage.setItem('absensiUser', JSON.stringify(currentUser));
-              if (typeof loadProfil === 'function') loadProfil();
-            }
-          });
-        }
-      }
-
-      function switchFaceCamera() {
-        resetAutoCaptureState();
-        initLivenessSequence(faceMode);
-        faceFacingMode = faceFacingMode === 'user' ? 'environment' : 'user';
-        startFaceCameraLoop();
-      }
-
-      function stopFaceLoopOnly() {
-        if (faceDetectLoopId) {
-          cancelAnimationFrame(faceDetectLoopId);
-          faceDetectLoopId = null;
-        }
-      }
-
-      function closeFaceLiveModal() {
-        stopFaceLoopOnly();
-        resetAutoCaptureState();
-        isAutoSubmittingAttendance = false;
-        document.getElementById('faceLiveOverlay').classList.add('hidden-view');
-        if (faceStream) {
-          faceStream.getTracks().forEach(t => t.stop());
-          faceStream = null;
-        }
-      }
-
-      function populateRuangBertugasDropdowns(ruanganList) {
-        const opts = '<option value="">Pilih Ruang Bertugas...</option>' +
-          (ruanganList || []).map(r => `<option value="${r}">${r}</option>`).join('');
-        if (document.getElementById('akRuangBertugas')) {
-          const prevAk = document.getElementById('akRuangBertugas').value;
-          document.getElementById('akRuangBertugas').innerHTML = opts;
-          if (prevAk) document.getElementById('akRuangBertugas').value = prevAk;
-        }
-        if (document.getElementById('editKarRuangBertugas')) {
-          const prevEd = document.getElementById('editKarRuangBertugas').value;
-          document.getElementById('editKarRuangBertugas').innerHTML = opts;
-          if (prevEd) document.getElementById('editKarRuangBertugas').value = prevEd;
-        }
-      } 
-
-  function normalizeFaceDescriptor(raw) {
-    if (!raw) return null;
-    if (Array.isArray(raw)) {
-      return raw.length > 0 ? raw.map(Number) : null;
-    }
-    if (typeof raw === 'string') {
-      const trimmed = raw.trim();
-      if (!trimmed || trimmed === "''") return null;
-      try {
-        const parsed = JSON.parse(trimmed);
-        return Array.isArray(parsed) && parsed.length > 0 ? parsed.map(Number) : null;
-      } catch (e) {
-        return null;
-      }
-    }
-    return null;
-  }
-
-  function updateProfileFaceStatus(userObj = currentUser) {
-    const el = document.getElementById('profFaceStatus');
-    const btnUpdate = document.getElementById('btnUpdateFaceProfile');
-    if (!el) return;
-
-    const desc = normalizeFaceDescriptor(userObj && userObj.faceDescriptor);
-    if (desc) {
-      userObj.faceDescriptor = desc;
-      userObj.hasFace = true;
-    }
-
-    const isFilled = Boolean(desc || (userObj && userObj.hasFace === true));
-
-    if (isFilled) {
-      const dimText = desc ? ` (${desc.length} dimensi)` : '';
-      el.innerHTML = `Status: <span class="font-bold text-emerald-700">Terisi</span>${dimText}`;
-      if (btnUpdate) btnUpdate.classList.add('hidden-view');
-    } else {
-      el.innerHTML = `Status: <span class="font-bold text-amber-700">Belum terisi</span>`;
-      if (btnUpdate) btnUpdate.classList.remove('hidden-view');
-    }
-  }
-
+	
+	// Variable Mode Jadwal Koordinator (Unit / Keseluruhan)
+	let currentKoorJadwalMode = 'Unit'; 
+
+	// 1. Fungsi Switch Mode Jadwal
+	function switchKoorJadwalMode(mode) {
+		currentKoorJadwalMode = mode;
+		const btnUnit = document.getElementById('btnKoorModeUnit');
+		const btnKes = document.getElementById('btnKoorModeKeseluruhan');
+		const infoPetunjuk = document.getElementById('infoKoorPetunjuk');
+		const btnSimpan = document.getElementById('btnSimpanKoorJadwal');
+
+		if (mode === 'Unit') {
+			btnUnit.className = "px-3 py-1.5 text-xs font-bold rounded-md bg-white text-blue-600 shadow-sm transition";
+			btnKes.className = "px-3 py-1.5 text-xs font-bold rounded-md text-gray-600 hover:text-blue-600 transition";
+			if(infoPetunjuk) infoPetunjuk.classList.remove('hidden-view');
+			if(btnSimpan) btnSimpan.classList.remove('hidden-view');
+		} else {
+			btnKes.className = "px-3 py-1.5 text-xs font-bold rounded-md bg-white text-blue-600 shadow-sm transition";
+			btnUnit.className = "px-3 py-1.5 text-xs font-bold rounded-md text-gray-600 hover:text-blue-600 transition";
+			if(infoPetunjuk) infoPetunjuk.classList.add('hidden-view');
+			if(btnSimpan) btnSimpan.classList.add('hidden-view');
+		}
+
+		loadKoorJadwal();
+	}
+
+	// 2. Perbarui Fungsi loadKoorJadwal agar Mendukung Mode Keseluruhan
+	function loadKoorJadwal() {
+	   if(!currentUser || currentUser.role !== 'Koordinator') return;
+	   
+	   const bln = parseInt(document.getElementById('koorJadBulan').value);
+	   const thn = parseInt(document.getElementById('koorJadTahun').value);
+
+	   if (currentKoorJadwalMode === 'Keseluruhan') {
+		   document.getElementById('koorUnitTxt').innerText = "Keseluruhan Puskesmas";
+		   let tid = toastManager.show("Memuat Jadwal Keseluruhan...");
+		   
+		   gasApi('getJadwalBulan', { bln, thn }).then(res => {
+			  listKoorKaryawanGlobal = res.users || []; 
+			  globalKoorJadwalBulanData = res.jadwal || [];
+			  renderKoorJadwalKeseluruhanTable();
+			  
+			  const ketContainer = document.getElementById('ketShiftKoor');
+			  if(ketContainer && res.shifts) {
+				 if(res.shifts.length === 0) ketContainer.innerHTML = '<span class="text-gray-500 col-span-full">Belum ada data shift yang diatur.</span>';
+				 else ketContainer.innerHTML = res.shifts.map(s => `<div class="bg-white p-2 rounded border border-blue-200 shadow-sm"><span class="font-bold text-blue-600">${s.kode}</span><br> <span class="text-gray-600">${s.jm} - ${s.jp}</span> ${s.lintas === 'Ya' ? '<span class="text-red-500 font-bold ml-1" title="Lintas Hari">(+1 Hari)</span>' : ''}</div>`).join('');
+			  }
+			  toastManager.finish(tid, true, "Jadwal Keseluruhan dimuat");
+		   });
+	   } else {
+		   document.getElementById('koorUnitTxt').innerText = currentUser.unit || 'Unit Belum Diset';
+		   if(!currentUser.unit) { 
+			   document.getElementById('tbKoorJadwal').innerHTML = '<tr><td colspan="35" class="p-4 text-center text-red-500">Anda belum diset ke dalam Unit manapun. Silahkan lapor ke Admin.</td></tr>'; 
+			   return; 
+		   }
+
+		   let tid = toastManager.show("Memuat Jadwal Unit...");
+		   gasApi('getJadwalUnitKoor', { bln, thn, unit: currentUser.unit }).then(res => {
+			  listKoorKaryawanGlobal = res.users || []; 
+			  globalKoorJadwalBulanData = res.jadwal || [];
+			  document.getElementById('btnSimpanKoorJadwal').classList.remove('hidden-view');
+			  
+			  renderKoorJadwalTable();
+			  
+			  const ketContainer = document.getElementById('ketShiftKoor');
+			  if(ketContainer && res.shifts) {
+				 if(res.shifts.length === 0) ketContainer.innerHTML = '<span class="text-gray-500 col-span-full">Belum ada data shift yang diatur.</span>';
+				 else ketContainer.innerHTML = res.shifts.map(s => `<div class="bg-white p-2 rounded border border-blue-200 shadow-sm"><span class="font-bold text-blue-600">${s.kode}</span><br> <span class="text-gray-600">${s.jm} - ${s.jp}</span> ${s.lintas === 'Ya' ? '<span class="text-red-500 font-bold ml-1" title="Lintas Hari">(+1 Hari)</span>' : ''}</div>`).join('');
+			  }
+			  toastManager.finish(tid, true, "Selesai dimuat");
+		   });
+	   }
+	}
+
+	// 3. Render Tabel Jadwal Keseluruhan (Read-Only)
+	function renderKoorJadwalKeseluruhanTable() {
+		const bln = parseInt(document.getElementById('koorJadBulan').value);
+		const thn = parseInt(document.getElementById('koorJadTahun').value);
+		const jHari = new Date(thn, bln, 0).getDate();
+
+		let headHTML = `<tr>
+		  <th class="p-2 border border-gray-300 text-left whitespace-nowrap sticky left-0 z-40 bg-gray-200 shadow-sm" rowspan="2">Nama Karyawan</th>
+		  <th class="p-2 border border-gray-300 text-center min-w-[100px] bg-gray-200" rowspan="2">Unit / Bagian</th>`;
+		for(let i=1; i<=jHari; i++) headHTML += `<th class="p-1 border border-gray-300 min-w-[35px] text-center bg-gray-200">${i}</th>`;
+		headHTML += `</tr><tr>`;
+		for(let i=1; i<=jHari; i++) {
+		  const hari = getNamaHari(i, bln, thn);
+		  const color = hari === 'Min' ? 'text-red-500' : 'text-gray-600';
+		  headHTML += `<th class="p-1 border border-gray-300 bg-gray-50 text-center text-[10px] ${color}">${hari}</th>`;
+		}
+		headHTML += `</tr>`;
+		document.getElementById('thKoorJadwal').innerHTML = headHTML;
+
+		const bHtml = listKoorKaryawanGlobal.map(u => {
+			let jRow = globalKoorJadwalBulanData.find(x => x.nip === u.nip) || { dates: {} };
+			let r = `<tr class="group hover:bg-gray-100">
+			   <td class="p-2 border border-gray-300 whitespace-nowrap text-sm sticky left-0 z-20 bg-white group-hover:bg-gray-100 font-bold text-gray-800">${u.nama}<br><span class="text-[10px] text-gray-500 font-normal">${u.nip}</span></td>
+			   <td class="p-2 border border-gray-300 text-xs text-center font-semibold text-blue-600 bg-gray-50">${u.unit || '-'}</td>`;
+			
+			for(let i=1; i<=jHari; i++) {
+			  let val = jRow.dates[i] || '-';
+			  let bgClass = (val === '-' || val === '') ? 'text-gray-300' : 'text-gray-800 font-bold bg-blue-50';
+			  r += `<td class="p-1 border border-gray-300 text-center text-xs uppercase ${bgClass}">${val}</td>`;
+			}
+			r += `</tr>`;
+			return r;
+		}).join('');
+
+		if(listKoorKaryawanGlobal.length === 0) document.getElementById('tbKoorJadwal').innerHTML = `<tr><td colspan="${jHari+2}" class="p-4 text-center text-gray-500">Tidak ada data jadwal keseluruhan.</td></tr>`;
+		else document.getElementById('tbKoorJadwal').innerHTML = bHtml;
+		lucide.createIcons();
+	}
+
+	// 4. Fitur Download Jadwal Excel untuk Koordinator
+	function downloadKoorJadwalExcel() {
+	  if (!listKoorKaryawanGlobal || listKoorKaryawanGlobal.length === 0) {
+		return alert("Silahkan tampilkan data jadwal terlebih dahulu sebelum mendownload!");
+	  }
+
+	  let tid = toastManager.show("Mengekspor Jadwal ke Excel...");
+
+	  setTimeout(() => {
+		const bln = parseInt(document.getElementById('koorJadBulan').value);
+		const thn = parseInt(document.getElementById('koorJadTahun').value);
+		const blnTxt = document.getElementById('koorJadBulan').options[document.getElementById('koorJadBulan').selectedIndex].text;
+		const jHari = new Date(thn, bln, 0).getDate();
+		const modeTxt = currentKoorJadwalMode === 'Keseluruhan' ? 'Keseluruhan' : `Unit_${currentUser.unit || 'Unit'}`;
+		const title = `Jadwal_Shift_${modeTxt}_${blnTxt}_${thn}.xlsx`;
+
+		const wb = XLSX.utils.book_new();
+
+		let ws_data = [
+		  [{ v: `JADWAL SHIFT KARYAWAN (${currentKoorJadwalMode.toUpperCase()})`, t: 's', s: { font: { bold: true, sz: 14 }, alignment: { horizontal: "center", vertical: "center" } } }],
+		  [{ v: `Periode: ${blnTxt} ${thn}`, t: 's', s: { font: { bold: true, sz: 12 }, alignment: { horizontal: "center", vertical: "center" } } }],
+		  []
+		];
+
+		let header_r1 = ["No", "Nama", "NIK / NIP", "Unit"];
+		let header_r2 = ["", "", "", ""];
+		
+		for(let i = 1; i <= jHari; i++) {
+			header_r1.push(i.toString());
+			header_r2.push(getNamaHari(i, bln, thn));
+		}
+
+		ws_data.push(header_r1.map(h => ({ v: h, t: 's', s: { font: { bold: true }, border: getBorderStyle(), alignment: { horizontal: "center", vertical: "center" }, fill: { fgColor: { rgb: "F3F4F6" } } } })));
+		
+		ws_data.push(header_r2.map((h, idx) => {
+			let color = (h === 'Min') ? "EF4444" : "4B5563"; 
+			let fill = { fgColor: { rgb: "F9FAFB" } };
+			if (idx < 4) { fill = { fgColor: { rgb: "F3F4F6" } }; color = "000000"; }
+			return { v: h, t: 's', s: { font: { sz: 9, color: {rgb: color} }, border: getBorderStyle(), alignment: { horizontal: "center", vertical: "center" }, fill: fill } };
+		}));
+
+		listKoorKaryawanGlobal.forEach((u, index) => {
+		   let jRow = globalKoorJadwalBulanData.find(x => x.nip === u.nip) || { dates: {} };
+		   let rData = [];
+		   
+		   rData.push({ v: index + 1, t: 'n', s: { border: getBorderStyle(), alignment: { horizontal: "center", vertical: "center" } } });
+		   rData.push({ v: u.nama, t: 's', s: { border: getBorderStyle(), alignment: { vertical: "center" } } });
+		   rData.push({ v: "'" + u.nip, t: 's', s: { border: getBorderStyle(), alignment: { vertical: "center" } } });
+		   rData.push({ v: u.unit || '-', t: 's', s: { border: getBorderStyle(), alignment: { horizontal: "center", vertical: "center" } } });
+
+		   for(let i = 1; i <= jHari; i++) {
+			  let val = jRow.dates[i] || '-';
+			  rData.push({ v: val, t: 's', s: { border: getBorderStyle(), alignment: { horizontal: "center", vertical: "center" } } });
+		   }
+		   ws_data.push(rData);
+		});
+
+		let ws = XLSX.utils.aoa_to_sheet(ws_data);
+		
+		ws['!merges'] = [
+		  { s: { r: 0, c: 0 }, e: { r: 0, c: header_r1.length - 1 } },
+		  { s: { r: 1, c: 0 }, e: { r: 1, c: header_r1.length - 1 } },
+		  { s: { r: 3, c: 0 }, e: { r: 4, c: 0 } },
+		  { s: { r: 3, c: 1 }, e: { r: 4, c: 1 } },
+		  { s: { r: 3, c: 2 }, e: { r: 4, c: 2 } },
+		  { s: { r: 3, c: 3 }, e: { r: 4, c: 3 } }
+		];
+
+		let ws_cols = [{ wch: 5 }, { wch: 30 }, { wch: 20 }, { wch: 15 }];
+		for(let i = 1; i <= jHari; i++) ws_cols.push({ wch: 5 });
+		ws['!cols'] = ws_cols;
+
+		XLSX.utils.book_append_sheet(wb, ws, "Jadwal Shift");
+		XLSX.writeFile(wb, title);
+
+		toastManager.finish(tid, true, "Berhasil di-download");
+	  }, 100);
+	}
 </script>
 </body>
 </html>
