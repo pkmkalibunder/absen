@@ -1612,7 +1612,7 @@
     // ==========================================
     // 1. KONFIGURASI API & FETCH WRAPPER (ANTI HANG)
     // ==========================================
-    const GAS_URL = 'https://script.google.com/macros/s/AKfycbx1NHZXBm0gMlGSwx1jeknneHaBmqWuL2_kOxqCM_DjmfNBowiR5RdBkWyNkJWSlnpdmA/exec'; // Pastikan URL Anda benar
+    const GAS_URL = 'https://script.google.com/macros/s/AKfycbzGLnwyNqMNDL2TeFq92TewSeJ6X9bFL_KLUm_0qAeF7nMw5HeWjXB9RK5APyFWbjQbLg/exec'; // Pastikan URL Anda benar
 
     async function gasApi(action, params = {}) {
       // Buat controller untuk membatasi waktu loading (Timeout 15 detik)
@@ -1884,34 +1884,61 @@
       }
     }
 
+    function safeSetLocalStorage(key, value) {
+      try {
+        localStorage.setItem(key, value);
+        return true;
+      } catch (err) {
+        console.warn('localStorage penuh/gagal:', key, err);
+        return false;
+      }
+    }
+
     function handleLogin(e) {
       e.preventDefault();
-      
-      // Ambil tombol submit
-      const btnSubmit = document.querySelector('#formLogin button[type="submit"]');
-      btnSubmit.disabled = true; // Matikan tombol
-      btnSubmit.innerHTML = "MEMPROSES... <div class='loader !w-4 !h-4 !border-2 !border-t-white inline-block ml-2'></div>";
-      btnSubmit.classList.add('opacity-70', 'cursor-not-allowed');
 
-      let tid = toastManager.show("Sedang mencocokkan data...");
-      const nip = document.getElementById('loginNip').value;
+      const btnSubmit = document.querySelector('#formLogin button[type="submit"]');
+      if (btnSubmit) {
+        btnSubmit.disabled = true;
+        btnSubmit.innerHTML = "MEMPROSES... <div class='loader !w-4 !h-4 !border-2 !border-t-white inline-block ml-2'></div>";
+        btnSubmit.classList.add('opacity-70', 'cursor-not-allowed');
+      }
+
+      const tid = toastManager.show("Sedang mencocokkan data...");
+      const nip = document.getElementById('loginNip').value.trim();
       const pass = document.getElementById('loginPass').value;
 
-      gasApi('login', { nip: nip, password: pass }).then(res => {
-        toastManager.finish(tid, res.success, res.message);
-        
-        // Nyalakan tombol lagi
-        btnSubmit.disabled = false;
-        btnSubmit.innerHTML = "MASUK";
-        btnSubmit.classList.remove('opacity-70', 'cursor-not-allowed');
+      gasApi('login', { nip: nip, password: pass })
+        .then(res => {
+          if (!res || typeof res !== 'object') {
+            toastManager.finish(tid, false, "Respon server tidak valid.");
+            return;
+          }
 
-        if (res.success) {
-          currentUser = res.user;
-          localStorage.setItem('absensiUser', JSON.stringify(currentUser));
-          document.getElementById('loginPass').value = ''; 
-          setupEnvironment(); 
-        }
-      });
+          toastManager.finish(tid, !!res.success, res.message || (res.success ? "Login berhasil" : "Login gagal"));
+
+          if (res.success && res.user) {
+            currentUser = res.user;
+            const saved = safeSetLocalStorage('absensiUser', JSON.stringify(currentUser));
+            if (!saved) {
+              const slimUser = { ...currentUser, faceDescriptor: null };
+              safeSetLocalStorage('absensiUser', JSON.stringify(slimUser));
+            }
+            document.getElementById('loginPass').value = '';
+            setupEnvironment();
+          }
+        })
+        .catch(err => {
+          console.error('Login error:', err);
+          toastManager.finish(tid, false, "Terjadi kesalahan saat login.");
+        })
+        .finally(() => {
+          if (btnSubmit) {
+            btnSubmit.disabled = false;
+            btnSubmit.innerHTML = "MASUK";
+            btnSubmit.classList.remove('opacity-70', 'cursor-not-allowed');
+          }
+        });
     }
 
     function logout() {
