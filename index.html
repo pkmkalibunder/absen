@@ -1612,7 +1612,7 @@
     // ==========================================
     // 1. KONFIGURASI API & FETCH WRAPPER (ANTI HANG)
     // ==========================================
-    const GAS_URL = 'https://script.google.com/macros/s/AKfycbzGLnwyNqMNDL2TeFq92TewSeJ6X9bFL_KLUm_0qAeF7nMw5HeWjXB9RK5APyFWbjQbLg/exec'; // Pastikan URL Anda benar
+    const GAS_URL = 'https://script.google.com/macros/s/AKfycby8sjQvOUTBlEYYEis_MzqRC55dPlhKVKEY2L-kZkjWkdvbIyVz92IRqqK3T0HaLaK2Ag/exec'; // Pastikan URL Anda benar
 
     async function gasApi(action, params = {}) {
       // Buat controller untuk membatasi waktu loading (Timeout 15 detik)
@@ -1842,18 +1842,41 @@
       
       if(secId === 'secScanner') initScanner(); else stopScanner();
       if(secId === 'secKarKartu') generateBarcode();
-      if(secId === 'secKarBeranda') loadStatusBeranda();
+      if(secId === 'secKarBeranda') {
+        gasApi('getSettings').then(s => {
+          if (s && s.lokasi) {
+            globalRuangan = s.ruangan || [];
+            globalLokasi = s.lokasi;
+            if (document.getElementById('kfpRuangan')) {
+              document.getElementById('kfpRuangan').innerHTML = globalRuangan.map(r => `<option value="${r}">${r}</option>`).join('');
+            }
+          }
+        });
+        loadStatusBeranda();
+      }
       if(secId === 'secHadirHariIni') loadDaftarKehadiranHariIni();
       if(secId === 'secKarJadwal') { loadJadwalSaya(); loadRiwayatTukarShift(); }
       if(secId === 'secKoorJadwal') loadKoorJadwal();
       if(secId === 'secPengajuan') { loadRiwayatPengajuan(); checkStatusForPengajuan(); }
+      if(secId === 'secLaporan') loadLaporan();
       if(secId === 'secSetting') loadSettingData();
-      if(secId === 'secAdminSapaan') loadAdminSapaan(); // TAMBAHAN INI
-      if(secId === 'secAdminKaryawan') loadDataKaryawan();
+      if(secId === 'secAdminSapaan') loadAdminSapaan();
+      if(secId === 'secAdminKaryawan') {
+        gasApi('getSettings').then(s => {
+          if (s && s.ruangan) {
+            globalRuangan = s.ruangan;
+            populateRuangBertugasDropdowns(s.ruangan);
+          }
+        });
+        loadDataKaryawan();
+      }
       if(secId === 'secAdminShift') loadDataShift();
-      if(secId === 'secAdminJadwal') switchAdminJadwalTab('Seting');
-      if(secId === 'secAdminMonitor') {switchAdminMonitorTab('Harian');}
-      if(secId === 'secProfil') loadProfil();
+      if(secId === 'secAdminJadwal') {
+        loadJadwal();
+        switchAdminJadwalTab('Seting');
+      }
+      if(secId === 'secAdminMonitor') { switchAdminMonitorTab('Harian'); }
+      if(secId === 'secProfil') refreshAndLoadProfil();
       
       if(window.innerWidth < 768) document.getElementById('sidebar').classList.add('-translate-x-full');
     }
@@ -1884,61 +1907,34 @@
       }
     }
 
-    function safeSetLocalStorage(key, value) {
-      try {
-        localStorage.setItem(key, value);
-        return true;
-      } catch (err) {
-        console.warn('localStorage penuh/gagal:', key, err);
-        return false;
-      }
-    }
-
     function handleLogin(e) {
       e.preventDefault();
-
+      
+      // Ambil tombol submit
       const btnSubmit = document.querySelector('#formLogin button[type="submit"]');
-      if (btnSubmit) {
-        btnSubmit.disabled = true;
-        btnSubmit.innerHTML = "MEMPROSES... <div class='loader !w-4 !h-4 !border-2 !border-t-white inline-block ml-2'></div>";
-        btnSubmit.classList.add('opacity-70', 'cursor-not-allowed');
-      }
+      btnSubmit.disabled = true; // Matikan tombol
+      btnSubmit.innerHTML = "MEMPROSES... <div class='loader !w-4 !h-4 !border-2 !border-t-white inline-block ml-2'></div>";
+      btnSubmit.classList.add('opacity-70', 'cursor-not-allowed');
 
-      const tid = toastManager.show("Sedang mencocokkan data...");
-      const nip = document.getElementById('loginNip').value.trim();
+      let tid = toastManager.show("Sedang mencocokkan data...");
+      const nip = document.getElementById('loginNip').value;
       const pass = document.getElementById('loginPass').value;
 
-      gasApi('login', { nip: nip, password: pass })
-        .then(res => {
-          if (!res || typeof res !== 'object') {
-            toastManager.finish(tid, false, "Respon server tidak valid.");
-            return;
-          }
+      gasApi('login', { nip: nip, password: pass }).then(res => {
+        toastManager.finish(tid, res.success, res.message);
+        
+        // Nyalakan tombol lagi
+        btnSubmit.disabled = false;
+        btnSubmit.innerHTML = "MASUK";
+        btnSubmit.classList.remove('opacity-70', 'cursor-not-allowed');
 
-          toastManager.finish(tid, !!res.success, res.message || (res.success ? "Login berhasil" : "Login gagal"));
-
-          if (res.success && res.user) {
-            currentUser = res.user;
-            const saved = safeSetLocalStorage('absensiUser', JSON.stringify(currentUser));
-            if (!saved) {
-              const slimUser = { ...currentUser, faceDescriptor: null };
-              safeSetLocalStorage('absensiUser', JSON.stringify(slimUser));
-            }
-            document.getElementById('loginPass').value = '';
-            setupEnvironment();
-          }
-        })
-        .catch(err => {
-          console.error('Login error:', err);
-          toastManager.finish(tid, false, "Terjadi kesalahan saat login.");
-        })
-        .finally(() => {
-          if (btnSubmit) {
-            btnSubmit.disabled = false;
-            btnSubmit.innerHTML = "MASUK";
-            btnSubmit.classList.remove('opacity-70', 'cursor-not-allowed');
-          }
-        });
+        if (res.success) {
+          currentUser = res.user;
+          localStorage.setItem('absensiUser', JSON.stringify(currentUser));
+          document.getElementById('loginPass').value = ''; 
+          setupEnvironment(); 
+        }
+      });
     }
 
     function logout() {
@@ -1970,8 +1966,7 @@
 
       if (isKaryawanLvl) {
         nav.innerHTML += createMenu('home', 'Beranda', 'secKarBeranda');
-        nav.innerHTML += createMenu('users', 'Hadir Hari Ini', 'secHadirHariIni');
-        nav.innerHTML += createMenu('calendar', 'Kehadiran', 'viewKehadiranHariIni');
+        nav.innerHTML += createMenu('users', 'Hadir Hari Ini', 'secHadirHariIni');        
         nav.innerHTML += createMenu('credit-card', 'Kartu Saya', 'secKarKartu');
         nav.innerHTML += createMenu('calendar', 'Jadwal Saya', 'secKarJadwal');
         if (role === 'Kepegawaian') {nav.innerHTML += createMenu('activity', 'Monitoring Absensi', 'secAdminMonitor');}        
@@ -2038,6 +2033,18 @@
       setText('profRuangBertugas', currentUser.ruangBertugas);
 
       updateProfileFaceStatus(currentUser);
+    }
+
+    function refreshAndLoadProfil() {
+      if (!currentUser || !currentUser.nip) return;
+      loadProfil();
+      gasApi('getUserProfile', { nip: currentUser.nip }).then(res => {
+        if (res && res.success && res.user) {
+          currentUser = res.user;
+          localStorage.setItem('absensiUser', JSON.stringify(currentUser));
+          loadProfil();
+        }
+      });
     }
 
     function submitGantiPassword() {
@@ -3660,20 +3667,47 @@
       gasApi('getUsersAdmin').then(data => {
         toastManager.finish(tid, true, "Selesai");
         let htmlContent = '';
-        data.forEach(d => { htmlContent += `
-        <tr><td class="p-2">${d.nip}</td>
-        <td class="p-2">${d.nama}</td>
-        <td class="p-2 font-bold">${d.role}</td>
-        <td class="p-2">${d.unit || '-'}</td>  
-        <td class="p-2">${d.tugasApel}</td>
-        <td class="p-2">${d.ruangBertugas}</td>
-        <td class="p-2 text-center">
-        <button onclick="hapusWajah('${d.nip}')" class="bg-red-500 text-white px-2 py-1 rounded text-[10px] font-bold hover:bg-red-600 mr-1 shadow-sm">Resset</button>      
-        <td class="p-2 text-center">
-        <button onclick="hapusKaryawan('${d.nip}')" class="bg-red-500 text-white px-2 py-1 rounded text-[10px] font-bold hover:bg-red-600 mr-1 shadow-sm">Hapus</button>
-        <button onclick="bukaEditKaryawan('${d.nip}', '${d.nama}', '${d.unit}', '${d.role}')" class="bg-yellow-500 text-white px-2 py-1 rounded text-[10px] font-bold hover:bg-yellow-600 mr-1 shadow-sm">Edit</button>
-        </td></tr>`; });
+        (data || []).forEach(d => {
+          const faceBadge = d.hasFace
+            ? `<span class="inline-block px-2 py-0.5 rounded bg-emerald-100 text-emerald-700 text-[10px] font-bold mr-1">Terisi</span>
+               <button type="button" onclick="hapusWajah('${d.nip}')" class="bg-amber-500 text-white px-2 py-1 rounded text-[10px] font-bold hover:bg-amber-600 shadow-sm">Resset</button>`
+            : `<span class="inline-block px-2 py-0.5 rounded bg-gray-100 text-gray-500 text-[10px] font-bold">Kosong</span>`;
+
+          htmlContent += `
+          <tr>
+            <td class="p-2">${d.nip}</td>
+            <td class="p-2">${d.nama}</td>
+            <td class="p-2 font-bold">${d.role}</td>
+            <td class="p-2">${d.unit || '-'}</td>
+            <td class="p-2">${d.tugasApel || '-'}</td>
+            <td class="p-2">${d.ruangBertugas || '-'}</td>
+            <td class="p-2 text-center whitespace-nowrap">${faceBadge}</td>
+            <td class="p-2 text-center whitespace-nowrap">
+              <button type="button" onclick="bukaEditKaryawan('${d.nip}', '${d.nama}', '${d.unit}', '${d.role}')" class="bg-yellow-500 text-white px-2 py-1 rounded text-[10px] font-bold hover:bg-yellow-600 mr-1 shadow-sm">Edit</button>
+              <button type="button" onclick="hapusKaryawan('${d.nip}')" class="bg-red-500 text-white px-2 py-1 rounded text-[10px] font-bold hover:bg-red-600 shadow-sm">Hapus</button>
+            </td>
+          </tr>`;
+        });
         tb.innerHTML = htmlContent;
+      });
+    }
+
+    function hapusWajah(nip) {
+      if (!confirm(`Reset / hapus data wajah untuk NIP ${nip}? User harus merekam ulang wajahnya.`)) return;
+      const tid = toastManager.show("Mereset data wajah...");
+      gasApi('resetFaceDescriptor', { nip }).then(res => {
+        toastManager.finish(tid, !!res.success, res.message || (res.success ? "Data wajah direset" : "Gagal mereset"));
+        if (res && res.success) {
+          if (currentUser && currentUser.nip === nip) {
+            currentUser.faceDescriptor = null;
+            currentUser.hasFace = false;
+            localStorage.setItem('absensiUser', JSON.stringify(currentUser));
+            if (!document.getElementById('secProfil').classList.contains('hidden-view')) {
+              loadProfil();
+            }
+          }
+          loadDataKaryawan();
+        }
       });
     }
     
@@ -5194,8 +5228,7 @@ function downloadJadwalExcel() {
             toastManager.finish(tid, res.success, res.message);
             if(res.success) {
                 tutupEditKaryawan();
-                // Reload data tabel karyawan
-                if (typeof loadAdminKaryawan === 'function') loadAdminKaryawan(); 
+                if (typeof loadDataKaryawan === 'function') loadDataKaryawan();
             }
         });
     }
